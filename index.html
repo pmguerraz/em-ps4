@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gotta Have Money to Make Money? | Bargaining and cash among Ghana's tailors</title>
+  <meta name="description" content="An interactive guide to Hardy, Kagy and Song (2022): do microentrepreneurs with more cash negotiate better prices? Includes our replication, robustness checks and exam-style questions.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="topnav" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top">Gotta Have Money?</a>
+    <a class="nl" href="#summary">Summary</a>
+    <a class="nl" href="#evidence">The pattern</a>
+    <a class="nl" href="#results">How big?</a>
+    <a class="nl" href="#why">Why?</a>
+    <a class="nl" href="#experiment">The experiment</a>
+    <a class="nl" href="#trust">Can we trust it?</a>
+    <a class="nl" href="#questions">Exam questions</a>
+  </div>
+</nav>
+
+<main id="top">
+  <!-- ============================== HERO ============================== -->
+  <header class="hero wrap">
+    <p class="kicker">Replicating an economics paper · Empirical Methods, University of Zurich</p>
+    <h1>Gotta have money to make money?</h1>
+    <p class="lede">In Ghana, tailors haggle over almost every order. Hardy, Kagy and Song (2022) found that tailors with more cash to fall back on end up charging higher prices. We re-ran their analysis from the original data and tested how robust the result is.</p>
+    <p class="cite">Paper: Hardy, M., Kagy, G. and Song, L. (2022). “Gotta Have Money to Make Money? Bargaining Behavior and Financial Need of Microentrepreneurs.” <em>American Economic Review: Insights</em> 4(1): 1–17. <a href="https://doi.org/10.1257/aeri.20200723">doi.org/10.1257/aeri.20200723</a></p>
+
+    <!-- ========================= SUMMARY BOX ========================= -->
+    <aside class="summary" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title">The paper in one minute</h2>
+      <div class="summary-grid">
+        <div>
+          <h3>The question</h3>
+          <p>Small businesses in poor countries usually set prices by haggling. Does a seller's own financial situation change how hard they bargain, and therefore how much they earn?</p>
+        </div>
+        <div>
+          <h3>What the researchers did</h3>
+          <p>A survey team ordered the same child's shirt from 229 tailors in Hohoe, Ghana, in 2018 and again in 2019. Every tailor faced the same scripted haggling. They were also asked how much cash they could raise in an emergency.</p>
+        </div>
+        <div>
+          <h3>What they found</h3>
+          <p>Tailors with more cash to fall back on agreed on higher prices. This holds when the same tailor is compared across the two years. A separate game in which extra cash was handed out at random gave the same answer.</p>
+        </div>
+        <div>
+          <h3>Why it matters</h3>
+          <p>If poorer sellers accept worse deals, they earn less. That leaves them even poorer, and the gap can widen year after year: a small “poverty trap” built into everyday bargaining.</p>
+        </div>
+      </div>
+      <div class="stats" id="stat-tiles">
+        <div class="stat"><div class="num">229</div><div class="lbl">tailors, each bargained with in 2018 and in 2019</div></div>
+        <div class="stat"><div class="num">GH¢15.84</div><div class="lbl">average agreed price for the shirt (about US$3.50)</div></div>
+        <div class="stat"><div class="num">+4.4%</div><div class="lbl">higher price when the same tailor has one standard deviation (≈GH¢280 per person) more cash</div></div>
+        <div class="stat"><div class="num">+7%</div><div class="lbl">more money kept in a bargaining game after randomly receiving GH¢20 extra</div></div>
+      </div>
+    </aside>
+  </header>
+
+  <!-- ============================== SETTING ============================== -->
+  <section class="wrap" id="setting">
+    <div class="prose">
+      <p class="section-kicker">The setting</p>
+      <h2>One shirt, 229 tailors, the same haggling script</h2>
+      <p>Hohoe is a town in eastern Ghana with several hundred small garment businesses. Most are run by one person (three in four are women) who makes clothes to order. There are no price tags: buyer and seller go back and forth until they agree or someone walks away.</p>
+      <p>To measure bargaining, a survey team ordered the same child's shirt from every tailor. The tailor named a first price, and the enumerator answered with counter-offers from a memorised script. Every tailor who asked for the same price got exactly the same reply. Because the script was fixed, differences in the final price come from the sellers, not from the buyers.</p>
+      <p>Right after the haggling, each tailor answered a short survey. The key question was: <em>“If you urgently needed money for your family, how much cash could you collect in a week?”</em> Divided by household size, this is the study's measure of <strong>household liquidity</strong>: how much financial cushion the seller has.</p>
+    </div>
+  </section>
+
+  <!-- ============================== FIGURE 1 ============================== -->
+  <section class="wrap" id="evidence">
+    <div class="prose">
+      <p class="section-kicker">The pattern</p>
+      <h2>Sellers with more cash end up with higher prices</h2>
+      <p>Each dot below is one tailor in one year. The line is a smooth curve fitted through the dots, and the shaded band shows how uncertain that curve is. Use the buttons to compare <em>different</em> tailors, or to follow the <em>same</em> tailor from 2018 to 2019. The second view is the more convincing one: a tailor's skill or personality does not change much in a year, so it cannot explain why her price moved.</p>
+    </div>
+
+    <div class="card" id="fig1">
+      <p class="fig-title" id="fig1-title">Final price by household cash per person</p>
+      <p class="fig-sub" id="fig1-sub">Each dot is one tailor in one year · curve: quadratic fit with 95% confidence band</p>
+      <div class="controls" role="group" aria-label="Chart filters">
+        <div class="ctrl">
+          <span class="ctrl-label">View</span>
+          <div class="seg" data-ctrl="view">
+            <button type="button" data-val="levels" aria-pressed="true">Compare tailors</button>
+            <button type="button" data-val="changes" aria-pressed="false">Same tailor over time</button>
+          </div>
+        </div>
+        <div class="ctrl">
+          <span class="ctrl-label">Year</span>
+          <div class="seg" data-ctrl="year">
+            <button type="button" data-val="both" aria-pressed="true">Both</button>
+            <button type="button" data-val="2018" aria-pressed="false">2018</button>
+            <button type="button" data-val="2019" aria-pressed="false">2019</button>
+          </div>
+        </div>
+        <div class="ctrl">
+          <span class="ctrl-label">Which tailors</span>
+          <div class="seg" data-ctrl="group">
+            <button type="button" data-val="all" aria-pressed="true">All</button>
+            <button type="button" data-val="low" aria-pressed="false">Cash-poor in 2018</button>
+            <button type="button" data-val="high" aria-pressed="false">Cash-rich in 2018</button>
+          </div>
+        </div>
+        <div class="ctrl">
+          <span class="ctrl-label">Extreme values</span>
+          <div class="seg" data-ctrl="wins">
+            <button type="button" data-val="w0" aria-pressed="false">Keep all</button>
+            <button type="button" data-val="w1" aria-pressed="true">Cap top 1%</button>
+            <button type="button" data-val="w5" aria-pressed="false">Cap top 5%</button>
+          </div>
+        </div>
+        <label class="toggle"><input type="checkbox" id="show-dots" checked><span>Show individual tailors</span></label>
+      </div>
+      <div class="chart" id="chart1"></div>
+      <div class="legend" id="legend1"></div>
+      <p class="readout" id="readout1" aria-live="polite"></p>
+      <p class="fig-note">Cash is “per capita household liquidity”: money the household could raise within a week, divided by household size, in Ghana cedis (GH¢4.52 ≈ US$1 in January 2018). “Cap top 1%” replaces the most extreme values with the 99th percentile, as the authors do. “Cash-poor” and “cash-rich” split the tailors at the 2018 median (GH¢71 per person). The default settings reproduce Figure 1 of the paper.</p>
+    </div>
+  </section>
+
+  <!-- ============================== TABLE 1 ============================== -->
+  <section class="wrap" id="results">
+    <div class="prose">
+      <p class="section-kicker">How big is the effect?</p>
+      <h2>Ruling out the obvious alternatives, one step at a time</h2>
+      <p>A simple comparison can mislead. Maybe richer tailors are just better negotiators, or make nicer shirts. The authors address this with a regression that adds more and more factors, step by step:</p>
+      <ol>
+        <li><strong>No controls:</strong> the raw relationship.</li>
+        <li><strong>+ survey conditions:</strong> survey day, whether an observer was present, and the year.</li>
+        <li><strong>+ tailor fixed effects:</strong> compares each tailor only with herself, so permanent traits like talent or personality drop out.</li>
+        <li><strong>+ changing circumstances:</strong> income, profits, orders, costs, garment quality and the price she expects others charge.</li>
+      </ol>
+      <p>If cash only mattered because of these other factors, the effect would shrink towards zero as they are added. It doesn't. Change the settings below to see how sensitive each number is.</p>
+    </div>
+
+    <div class="card" id="tab1">
+      <p class="fig-title">Regression results: effect of one standard deviation more cash per person</p>
+      <p class="fig-sub">Our replication from the authors' raw data · standard errors clustered by tailor</p>
+      <div class="controls" role="group" aria-label="Table settings">
+        <div class="ctrl">
+          <span class="ctrl-label">Outcome</span>
+          <div class="seg" data-ctrl="outcome">
+            <button type="button" data-val="final" aria-pressed="true">Final price</button>
+            <button type="button" data-val="first" aria-pressed="false">First asking price</button>
+            <button type="button" data-val="rounds" aria-pressed="false">Rounds of haggling</button>
+          </div>
+        </div>
+        <div class="ctrl">
+          <span class="ctrl-label">Extreme values</span>
+          <div class="seg" data-ctrl="twins">
+            <button type="button" data-val="w0" aria-pressed="false">Keep all</button>
+            <button type="button" data-val="w1" aria-pressed="true">Cap top 1%</button>
+            <button type="button" data-val="w5" aria-pressed="false">Cap top 5%</button>
+          </div>
+        </div>
+        <div class="ctrl">
+          <span class="ctrl-label">Which tailors</span>
+          <div class="seg" data-ctrl="tgroup">
+            <button type="button" data-val="all" aria-pressed="true">All</button>
+            <button type="button" data-val="low" aria-pressed="false">Cash-poor in 2018</button>
+            <button type="button" data-val="high" aria-pressed="false">Cash-rich in 2018</button>
+          </div>
+        </div>
+        <div class="ctrl">
+          <span class="ctrl-label">Units</span>
+          <div class="seg" data-ctrl="units">
+            <button type="button" data-val="abs" aria-pressed="true">Cedis / rounds</button>
+            <button type="button" data-val="pct" aria-pressed="false">% of average</button>
+          </div>
+        </div>
+      </div>
+      <div class="table-wrap"><table class="reg" id="regtable" aria-describedby="tab1-note"></table></div>
+      <div class="chart" id="chart2" style="margin-top:18px"></div>
+      <p class="readout" id="readout2" aria-live="polite"></p>
+      <p class="fig-note" id="tab1-note">Stars: *** p&lt;0.001, ** p&lt;0.01, * p&lt;0.05. Bars in the plot show 95% confidence intervals; an interval that crosses zero means the estimate is not statistically different from zero. With the default settings our numbers match Table 1 of the published paper to three decimals (grey row). Subgroup estimates keep the same liquidity scale as the full sample, so their coefficients are directly comparable; “% of average” uses each group's own average.</p>
+    </div>
+  </section>
+
+  <!-- ============================== THEORY ============================== -->
+  <section class="wrap" id="why">
+    <div class="prose">
+      <p class="section-kicker">Why would cash matter?</p>
+      <h2>A cash cushion makes walking away less scary</h2>
+      <p>Every round of haggling is a small gamble. Push for a higher price and you might get it, or the buyer might leave and you earn nothing. How scary that gamble feels depends on how much money you have. For a tailor with almost nothing, losing GH¢15 could mean not paying school fees. For a tailor with savings, it is an annoyance.</p>
+      <p>Economists call this <strong>decreasing absolute risk aversion</strong>: the more money people have, the more comfortable they are with a fixed-size risk. The authors show that in a standard bargaining model (the <em>Nash bargaining solution</em>), this is enough to make prices rise with the seller's cash. Try it: with risk aversion at zero, the cushion doesn't matter and the price is always GH¢15. Raise it and the curve tilts.</p>
+    </div>
+
+    <div class="card" id="theory">
+      <p class="fig-title">Model price for a GH¢30 sale, depending on the seller's cash</p>
+      <p class="fig-sub">Nash bargaining between a cautious seller and a buyer who values the shirt at GH¢30</p>
+      <div class="controls">
+        <div class="ctrl">
+          <span class="ctrl-label">Seller's risk aversion (σ)</span>
+          <span><input type="range" id="sigma" min="0" max="3" step="0.1" value="1.5" aria-describedby="sigma-val"> <span class="range-val" id="sigma-val">1.5</span></span>
+        </div>
+        <div class="ctrl">
+          <span class="ctrl-label">Seller's cash cushion (ω)</span>
+          <span><input type="range" id="omega" min="1" max="100" step="1" value="10" aria-describedby="omega-val"> <span class="range-val" id="omega-val">GH¢10</span></span>
+        </div>
+      </div>
+      <div class="chart" id="chart3"></div>
+      <div class="legend" id="legend3"></div>
+      <p class="readout" id="readout3" aria-live="polite"></p>
+      <p class="fig-note">The seller's utility is <span class="math">u(c) = c<sup>1−σ</sup>/(1−σ)</span> (constant relative risk aversion, which has <em>decreasing</em> absolute risk aversion). The price <span class="math">p*</span> maximises <span class="math">[u(ω+p) − u(ω)] · (30 − p)</span>. Based on Section IV of the paper. The numbers illustrate the mechanism; they are not estimated from the data.</p>
+    </div>
+  </section>
+
+  <!-- ============================== EXPERIMENT ============================== -->
+  <section class="wrap" id="experiment">
+    <div class="prose">
+      <p class="section-kicker">A cleaner test</p>
+      <h2>Handing out cash at random</h2>
+      <p>Survey data can never fully rule out that something else drives both cash and prices. So in 2019 the authors added an experiment. Each tailor received either GH¢5 or GH¢25, decided by chance, and then haggled with a tablet over how to split GH¢30. Because the extra GH¢20 (about a day's income) was assigned at random, any difference between the two groups must be caused by the money.</p>
+    </div>
+
+    <div class="card" id="exp">
+      <p class="fig-title">Average amount kept in the tablet bargaining game</p>
+      <p class="fig-sub">By randomly assigned starting cash · whiskers: 95% confidence interval</p>
+      <div class="controls">
+        <div class="ctrl">
+          <span class="ctrl-label">Survey day</span>
+          <div class="seg" data-ctrl="day">
+            <button type="button" data-val="all" aria-pressed="true">All days</button>
+            <button type="button" data-val="day1" aria-pressed="false">Day 1</button>
+            <button type="button" data-val="day2" aria-pressed="false">Day 2</button>
+          </div>
+        </div>
+      </div>
+      <div class="chart" id="chart4"></div>
+      <div class="legend" id="legend4"></div>
+      <p class="readout" id="readout4" aria-live="polite"></p>
+      <p class="fig-note">Computed from the authors' 2019 data; the means match Figure 2 of the paper. Our PS3 replication focused on the survey evidence above, so this chart is a description, not a full re-analysis of the experiment.</p>
+    </div>
+  </section>
+
+  <!-- ============================== CRITICAL ============================== -->
+  <section class="wrap" id="trust">
+    <div class="prose">
+      <p class="section-kicker">Our assessment</p>
+      <h2>How much should we trust the survey evidence?</h2>
+      <p>We reproduced every number in the authors' main table exactly. Reproducing a number is not the same as proving it is causal, though. Comparing the same tailor across two years removes anything permanent about her. It cannot remove things that <em>change</em> between years. Here are the remaining weak spots we see, and which way each would push the estimate.</p>
+    </div>
+    <div class="grid-2">
+      <div class="threat">
+        <h3>Things that change over time</h3>
+        <p>Suppose more customers start walking past a tailor's shop. Her savings rise, and turning down a low offer also costs her less. Both effects point the same way, so the estimate would be too big. The drop from 0.81 to 0.69 when the authors add profits and orders fits this story.</p>
+        <span class="pill">Likely overstates the effect</span>
+      </div>
+      <div class="threat">
+        <h3>Cause and effect could run backwards</h3>
+        <p>A tailor who is good at getting high prices will build up savings. Then high prices cause cash, not the other way round. Tailor fixed effects take out permanent skill, but not a good or bad year.</p>
+        <span class="pill">Likely overstates the effect</span>
+      </div>
+      <div class="threat">
+        <h3>Cash is self-reported</h3>
+        <p>“How much could you raise in a week?” is hard to answer precisely. Random reporting errors make the measured relationship look weaker than it really is. This problem gets worse when we only use year-to-year changes.</p>
+        <span class="pill">Likely understates the effect</span>
+      </div>
+      <div class="threat">
+        <h3>Who ends up in the sample</h3>
+        <p>Only 229 of 375 active tailors were surveyed and delivered a shirt in both years. The authors show that delivering is not related to cash, which is reassuring. Still, selection on things we cannot see cannot be ruled out.</p>
+        <span class="pill">Direction unclear</span>
+      </div>
+    </div>
+
+    <div class="prose">
+      <h3>What our robustness checks showed</h3>
+      <ul>
+        <li><strong>Extreme values:</strong> the effect stays positive and significant whether we cap no values, the top 1% or the top 5% (try the “Extreme values” buttons in the table above).</li>
+        <li><strong>A different scale:</strong> measuring cash in logarithms (so that GH¢10 → GH¢20 counts as much as GH¢100 → GH¢200), the estimate stays positive (0.17) but is no longer statistically significant (p = 0.32). This suggests that much of the evidence comes from differences among tailors with relatively large cash cushions.</li>
+        <li><strong>Poor vs. rich tailors:</strong> theory suggests cash should matter most for the poorest sellers. In our interaction model the point estimate is actually a bit smaller for initially cash-poor tailors (0.45 vs. 0.77), but the difference is far from significant (p = 0.48). Estimating the two groups completely separately, as the table above does when you switch “Which tailors”, gives a similar picture in the full model (0.61 vs. 0.81). Without controls, though, the slope is much steeper for the cash-poor group, so the answer depends on the specification.</li>
+      </ul>
+      <p><strong>Our verdict:</strong> the positive link between cash and prices is robust and carefully documented. On its own, the survey evidence cannot prove that cash <em>causes</em> higher prices. Together with the randomised game, which points the same way, the causal story becomes convincing. The ideal test would hand out cash at random before <em>real</em> sales, which is costly and might change behaviour in other ways.</p>
+    </div>
+  </section>
+
+  <!-- ============================== EXAM QUESTIONS ============================== -->
+  <section class="wrap" id="questions">
+    <div class="prose">
+      <p class="section-kicker">Test yourself</p>
+      <h2>Three exam-style questions</h2>
+      <p>These follow the style of the course exam: they start with interpretation and get harder, ending with the assumptions behind the paper's identification strategy. Try each one before opening the answer.</p>
+    </div>
+
+    <article class="q">
+      <span class="level">Question 1 · Interpretation</span>
+      <h3>Reading the main coefficient</h3>
+      <p>Column (4) of the regression table reports a coefficient of 0.689 on the z-score of per capita household liquidity, with a firm-clustered standard error of 0.237. The average final price is GH¢15.84, and one standard deviation of liquidity is roughly GH¢280 per person (the authors standardise within each year: GH¢271 in 2018, GH¢287 in 2019).</p>
+      <ol type="a">
+        <li>Interpret the coefficient in words, in cedis and as a percentage of the average price. Be precise about <em>which</em> comparison column (4) makes.</li>
+        <li>Is the coefficient statistically significant at the 5% level? Construct a 95% confidence interval.</li>
+        <li>Why do the authors cluster standard errors at the firm level? What would likely happen to the standard errors if they did not?</li>
+      </ol>
+      <details>
+        <summary>Show answer</summary>
+        <div class="answer">
+          <ol type="a">
+            <li>Within the same tailor, a year in which her per capita household liquidity is one standard deviation (≈GH¢280) higher is associated with a final price that is GH¢0.69 higher. That is 0.689 / 15.84 ≈ 4.4% of the average price, holding survey conditions and the time-varying controls constant. Because of the firm fixed effects, this is a <em>within-firm</em> comparison over time, not a comparison between richer and poorer tailors.</li>
+            <li>t = 0.689 / 0.237 ≈ 2.91 &gt; 1.96, so yes (p ≈ 0.004). The 95% CI is 0.689 ± 1.96 × 0.237 ≈ [0.23, 1.15] cedis. The interval excludes zero, but it is wide: the true effect could be anywhere from about 1.5% to 7% of the price.</li>
+            <li>Each tailor appears twice. Her two error terms are likely correlated (persistent shocks, the same neighbourhood, the same personality), so the 458 observations are not 458 independent pieces of information. Default OLS standard errors assume independence and would typically be too small. Clustering allows any correlation within a tailor and is valid with many clusters (229 here).</li>
+          </ol>
+        </div>
+      </details>
+    </article>
+
+    <article class="q">
+      <span class="level">Question 2 · Omitted variables and fixed effects</span>
+      <h3>What do firm fixed effects buy us, and what do they not?</h3>
+      <p>Moving from column (2) to column (3) adds firm fixed effects and the coefficient changes from 0.783 to 0.813. Moving from column (3) to column (4) adds eleven time-varying controls and the coefficient falls to 0.689.</p>
+      <ol type="a">
+        <li>Explain what firm fixed effects control for. Give one concrete example of an omitted variable they eliminate. With only two years of data, what simpler estimator gives the same coefficient as column (3)?</li>
+        <li>Use the omitted variable bias formula to explain what the small change from (2) to (3) suggests about time-invariant omitted variables.</li>
+        <li>Name a time-varying omitted variable that fixed effects cannot handle. Sign the bias it would create, and relate your answer to the drop from (3) to (4).</li>
+      </ol>
+      <details>
+        <summary>Show answer</summary>
+        <div class="answer">
+          <ol type="a">
+            <li>Fixed effects absorb everything about a tailor that does not change between 2018 and 2019: innate bargaining skill, personality, education, the location of the shop, family background. Example: a naturally tough negotiator may both earn higher prices and have built up more savings, which would bias pooled OLS upwards. With T = 2, the fixed-effects estimator is numerically identical to regressing the <em>change</em> in price on the <em>change</em> in liquidity (first differences), with the same controls in differences.</li>
+            <li>For an omitted variable Z with effect γ on price:
+              <span class="formula">plim β̂<sub>OLS</sub> = β + γ · Cov(L, Z) / Var(L)</span>
+              If time-invariant traits such as skill had γ &gt; 0 and Cov(L, Z) &gt; 0, pooled OLS in (2) would be biased upwards, and the coefficient should <em>fall</em> once fixed effects are added. Instead it rises slightly (0.783 → 0.813). This is well within one standard error, so there is no sign that permanent tailor traits drive the result. If anything, the net bias from time-invariant factors in (2) was small or slightly negative. (Careful: the FE estimate is also noisier and more exposed to measurement error, so the two coefficients are not perfectly comparable. See Question 3.)</li>
+            <li>Example: a change in local demand (a new market stall nearby, a good harvest season). More customers raise household income and liquidity, so Cov(ΔL, ΔZ) &gt; 0. Having more customers also makes it cheaper to reject a low offer, so γ &gt; 0. The bias is therefore <strong>upward</strong>. Column (4) adds orders, profits and income as proxies for such changes, and the coefficient falls to 0.689. That is consistent with some positive bias in (3) being removed. Any remaining unobserved demand changes would still bias (4) upwards. Note that some controls, like household income, are themselves sources of liquidity, so column (4) partly asks a narrower question: does liquidity <em>beyond</em> income and profits (e.g. “wealth in people”, the ability to borrow from family) still matter?</li>
+          </ol>
+        </div>
+      </details>
+    </article>
+
+    <article class="q">
+      <span class="level">Question 3 · Measurement error and identification</span>
+      <h3>Noisy cash, and can the experiment rescue the survey?</h3>
+      <p>Liquidity is self-reported: “how much cash could you collect in a week?”. Suppose the reported value is <span class="math">L̃<sub>it</sub> = L<sub>it</sub> + e<sub>it</sub></span>, where <span class="math">e<sub>it</sub></span> is classical measurement error, independent across years.</p>
+      <ol type="a">
+        <li>What is the effect of this measurement error on the pooled OLS estimate of β? Write down the probability limit.</li>
+        <li>Explain why the same measurement error can be a <em>bigger</em> problem in the fixed-effects (first-difference) estimate. What does this imply for how we should read the stability of the coefficient across columns (2) and (3)?</li>
+        <li>A classmate proposes using the randomly assigned GH¢25 vs. GH¢5 endowment from the 2019 experiment as an instrument for liquidity in the real shirt bargaining. Evaluate the proposal using the IV assumptions. What <em>does</em> the experiment identify, and why might its estimate (GH¢0.92) be a lower bound?</li>
+      </ol>
+      <details>
+        <summary>Show answer</summary>
+        <div class="answer">
+          <ol type="a">
+            <li>Attenuation bias towards zero:
+              <span class="formula">plim β̂ = β · Var(L) / [Var(L) + Var(e)]</span>
+              The fraction is the reliability ratio. It is below one, so the estimated effect is smaller in absolute value than the true one.</li>
+            <li>In first differences the signal is the <em>change</em> in true liquidity, Var(ΔL), while the noise doubles to 2·Var(e) (errors in both years). If true liquidity is persistent, Var(ΔL) is much smaller than Var(L), so the reliability ratio Var(ΔL) / [Var(ΔL) + 2Var(e)] falls and attenuation is worse. If measurement error matters, the FE estimate should therefore be pulled towards zero <em>more</em> than the pooled estimate. Yet it is slightly larger (0.813 vs. 0.783). Either measurement error is modest, or the true within-tailor effect is larger than 0.81. Either way, the stable coefficient is not evidence that FE “did nothing”. Removing upward OVB and adding attenuation could roughly cancel out.</li>
+            <li>An instrument needs (i) <strong>relevance</strong>, i.e. it shifts liquidity at the moment of the real bargaining, and (ii) <strong>exclusion</strong>, i.e. it affects the shirt price only through liquidity. The proposal fails on timing. The survey began with the shirt bargaining, and the endowment was handed out <em>afterwards</em>. The endowment cannot have affected liquidity at the time the price was set, so the first stage for the real price is zero by construction (and it does not exist for 2018 at all). Even with the right timing, exclusion is doubtful: receiving money from the survey team could trigger reciprocity or a mood effect. The GH¢20 also differs in nature from “cash you could raise in a week”.<br>
+            What the experiment <em>does</em> identify is the causal effect of a GH¢20 windfall on bargaining with a tablet, a clean but artificial setting, so its external validity is limited. The pooled estimate of GH¢0.92 is likely a <strong>lower bound</strong>. On Day 2 the low-endowment group “caught up” (GH¢12.31 → GH¢14.80), consistent with word spreading about the tablet's reservation price. That violates the no-spillover assumption (SUTVA) and pushes the difference between groups towards zero. The Day-1 estimate (GH¢1.48) is closer to the uncontaminated effect.</li>
+          </ol>
+        </div>
+      </details>
+    </article>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>About this site.</strong> Built by a student team for the course Empirical Methods (HS 2026) at the University of Zurich, as part of a replication project. All results on this page were recomputed from the authors' public data; the default settings reproduce the published Table 1 and Figure 1.</p>
+    <ul>
+      <li>Original paper: <a href="https://doi.org/10.1257/aeri.20200723">Hardy, Kagy and Song (2022), AER: Insights 4(1)</a></li>
+      <li>Authors' replication package: <a href="https://doi.org/10.3886/E136721V1">openICPSR E136721V1</a></li>
+      <li>Our replication code (Problem Set 3): <a href="https://github.com/Brett-Pitt/PS3-Replication">github.com/Brett-Pitt/PS3-Replication</a></li>
+      <li>Code for this website: <a href="https://github.com/pmguerraz/em-ps4">github.com/pmguerraz/em-ps4</a></li>
+    </ul>
+    <p>Charts are drawn with plain JavaScript and SVG; no tracking, no cookies.</p>
+  </div>
+</footer>
+
+<div class="tooltip" id="tooltip" role="status"></div>
+<script src="data/site_data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
